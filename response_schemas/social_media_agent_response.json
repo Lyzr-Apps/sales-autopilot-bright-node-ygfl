@@ -1,0 +1,44 @@
+{
+  "agent_name": "Social Media Agent",
+  "agent_id": "6999127a37c95e7008d4dada",
+  "description": "Creates platform-specific social media content (LinkedIn, Twitter/X, Instagram captions) tailored to audience and brand tone",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "linkedin_post": {
+      "content": "string",
+      "hashtags": ["string"],
+      "posting_tip": "string"
+    },
+    "twitter_posts": [
+      {
+        "content": "string",
+        "hashtags": ["string"]
+      }
+    ],
+    "instagram_caption": {
+      "content": "string",
+      "hashtags": ["string"],
+      "posting_tip": "string"
+    }
+  },
+  "example_response": {
+    "linkedin_post": {
+      "content": "sample string",
+      "hashtags": ["sample string"],
+      "posting_tip": "sample string"
+    },
+    "twitter_posts": [
+      {
+        "content": "sample string",
+        "hashtags": ["sample string"]
+      }
+    ],
+    "instagram_caption": {
+      "content": "sample string",
+      "hashtags": ["sample string"],
+      "posting_tip": "sample string"
+    }
+  }
+}

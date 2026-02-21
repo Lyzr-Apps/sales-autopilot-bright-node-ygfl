@@ -1,0 +1,114 @@
+{
+  "workflow_name": "SalesForge AI - Content & Outreach Automation Suite",
+  "workflow_description": "A multi-agent system that generates comprehensive content suites from campaign briefs, including SEO blog posts, social media content, email drafts, and email sending via Gmail.",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Campaign Brief",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Campaign Orchestrator",
+      "nodeCategory": "agent",
+      "agent_id": "699912a31e2ec8b5186f7daa",
+      "agent_name": "Campaign Orchestrator",
+      "description": "Coordinates sub-agents to generate a complete content suite from campaign brief; routes campaign context to each specialist and aggregates final output",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "is_manager": true,
+      "managed_agents": [
+        "6999127a37c95e7008d4dad8",
+        "6999127a37c95e7008d4dada",
+        "6999127babb8260c38f491ac"
+      ]
+    },
+    {
+      "id": "blog_seo_agent",
+      "type": "Agent",
+      "label": "Blog & SEO Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999127a37c95e7008d4dad8",
+      "agent_name": "Blog & SEO Agent",
+      "description": "Generates SEO-optimized blog posts with meta descriptions, keywords, and structured headings based on campaign goal and brand voice",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "is_sub_agent": true,
+      "parent_agent_id": "699912a31e2ec8b5186f7daa"
+    },
+    {
+      "id": "social_media_agent",
+      "type": "Agent",
+      "label": "Social Media Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999127a37c95e7008d4dada",
+      "agent_name": "Social Media Agent",
+      "description": "Creates platform-specific social media content (LinkedIn, Twitter/X, Instagram captions) tailored to audience and brand tone",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.75,
+      "top_p": 0.95,
+      "is_sub_agent": true,
+      "parent_agent_id": "699912a31e2ec8b5186f7daa"
+    },
+    {
+      "id": "email_draft_agent",
+      "type": "Agent",
+      "label": "Email Draft Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999127babb8260c38f491ac",
+      "agent_name": "Email Draft Agent",
+      "description": "Composes personalized outreach email drafts with subject lines, body copy, and CTAs based on product info and target audience",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "is_sub_agent": true,
+      "parent_agent_id": "699912a31e2ec8b5186f7daa"
+    },
+    {
+      "id": "email_sender_agent",
+      "type": "Agent",
+      "label": "Email Sender Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699912b45d02b31774efd6cf",
+      "agent_name": "Email Sender Agent",
+      "description": "Sends user-approved email drafts to specified recipients via Gmail integration",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "is_independent": true,
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"]
+        }
+      ]
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Content Suite Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "blog_seo_agent" },
+    { "source": "manager_agent", "target": "social_media_agent" },
+    { "source": "manager_agent", "target": "email_draft_agent" },
+    { "source": "manager_agent", "target": "email_sender_agent" },
+    { "source": "blog_seo_agent", "target": "output_node" },
+    { "source": "social_media_agent", "target": "output_node" },
+    { "source": "email_draft_agent", "target": "output_node" },
+    { "source": "email_sender_agent", "target": "output_node" }
+  ]
+}

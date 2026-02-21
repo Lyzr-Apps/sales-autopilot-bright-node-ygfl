@@ -1,0 +1,41 @@
+{
+  "workflow_name": "SalesForge AI - Content & Outreach Automation Suite",
+  "created_at": "2026-02-21",
+  "agent_ids": {
+    "blog_seo_agent": "6999127a37c95e7008d4dad8",
+    "social_media_agent": "6999127a37c95e7008d4dada",
+    "email_draft_agent": "6999127babb8260c38f491ac",
+    "campaign_orchestrator": "699912a31e2ec8b5186f7daa",
+    "email_sender_agent": "699912b45d02b31774efd6cf"
+  },
+  "manager_agent": {
+    "agent_id": "699912a31e2ec8b5186f7daa",
+    "name": "Campaign Orchestrator",
+    "managed_agents": [
+      "6999127a37c95e7008d4dad8",
+      "6999127a37c95e7008d4dada",
+      "6999127babb8260c38f491ac"
+    ]
+  },
+  "independent_agents": {
+    "email_sender_agent": {
+      "agent_id": "699912b45d02b31774efd6cf",
+      "name": "Email Sender Agent",
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  },
+  "sub_agents": {
+    "blog_seo_agent": {
+      "agent_id": "6999127a37c95e7008d4dad8",
+      "name": "Blog & SEO Agent"
+    },
+    "social_media_agent": {
+      "agent_id": "6999127a37c95e7008d4dada",
+      "name": "Social Media Agent"
+    },
+    "email_draft_agent": {
+      "agent_id": "6999127babb8260c38f491ac",
+      "name": "Email Draft Agent"
+    }
+  }
+}

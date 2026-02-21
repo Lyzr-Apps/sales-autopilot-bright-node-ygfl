@@ -1,0 +1,118 @@
+{
+  "agent_name": "Campaign Orchestrator",
+  "agent_id": "699912a31e2ec8b5186f7daa",
+  "description": "Coordinates sub-agents to generate a complete content suite from campaign brief; routes campaign context to each specialist and aggregates final output",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "campaign_summary": "string",
+    "blog_content": {
+      "blog_title": "string",
+      "meta_title": "string",
+      "meta_description": "string",
+      "keywords": [
+        "string"
+      ],
+      "headline_variations": [
+        "string"
+      ],
+      "introduction": "string",
+      "sections": [
+        {
+          "heading": "string",
+          "content": "string"
+        }
+      ],
+      "conclusion": "string"
+    },
+    "social_content": {
+      "linkedin_post": {
+        "content": "string",
+        "hashtags": [
+          "string"
+        ],
+        "posting_tip": "string"
+      },
+      "twitter_posts": [
+        {
+          "content": "string",
+          "hashtags": [
+            "string"
+          ]
+        }
+      ],
+      "instagram_caption": {
+        "content": "string",
+        "hashtags": [
+          "string"
+        ],
+        "posting_tip": "string"
+      }
+    },
+    "email_drafts": [
+      {
+        "draft_name": "string",
+        "subject_line": "string",
+        "body": "string",
+        "cta_text": "string",
+        "tone": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "campaign_summary": "sample string",
+    "blog_content": {
+      "blog_title": "sample string",
+      "meta_title": "sample string",
+      "meta_description": "sample string",
+      "keywords": [
+        "sample string"
+      ],
+      "headline_variations": [
+        "sample string"
+      ],
+      "introduction": "sample string",
+      "sections": [
+        {
+          "heading": "sample string",
+          "content": "sample string"
+        }
+      ],
+      "conclusion": "sample string"
+    },
+    "social_content": {
+      "linkedin_post": {
+        "content": "sample string",
+        "hashtags": [
+          "sample string"
+        ],
+        "posting_tip": "sample string"
+      },
+      "twitter_posts": [
+        {
+          "content": "sample string",
+          "hashtags": [
+            "sample string"
+          ]
+        }
+      ],
+      "instagram_caption": {
+        "content": "sample string",
+        "hashtags": [
+          "sample string"
+        ],
+        "posting_tip": "sample string"
+      }
+    },
+    "email_drafts": [
+      {
+        "draft_name": "sample string",
+        "subject_line": "sample string",
+        "body": "sample string",
+        "cta_text": "sample string",
+        "tone": "sample string"
+      }
+    ]
+  }
+}

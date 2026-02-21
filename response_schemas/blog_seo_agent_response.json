@@ -1,0 +1,38 @@
+{
+  "agent_name": "Blog & SEO Agent",
+  "agent_id": "6999127a37c95e7008d4dad8",
+  "description": "Generates SEO-optimized blog posts with meta descriptions, keywords, and structured headings based on campaign goal and brand voice",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "blog_title": "string",
+    "meta_title": "string",
+    "meta_description": "string",
+    "keywords": ["string"],
+    "headline_variations": ["string"],
+    "introduction": "string",
+    "sections": [
+      {
+        "heading": "string",
+        "content": "string"
+      }
+    ],
+    "conclusion": "string"
+  },
+  "example_response": {
+    "blog_title": "sample string",
+    "meta_title": "sample string",
+    "meta_description": "sample string",
+    "keywords": ["sample string"],
+    "headline_variations": ["sample string"],
+    "introduction": "sample string",
+    "sections": [
+      {
+        "heading": "sample string",
+        "content": "sample string"
+      }
+    ],
+    "conclusion": "sample string"
+  }
+}

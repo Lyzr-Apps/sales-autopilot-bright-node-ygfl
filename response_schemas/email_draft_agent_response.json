@@ -1,0 +1,30 @@
+{
+  "agent_name": "Email Draft Agent",
+  "agent_id": "6999127babb8260c38f491ac",
+  "description": "Composes personalized outreach email drafts with subject lines, body copy, and CTAs based on product info and target audience",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_drafts": [
+      {
+        "draft_name": "string",
+        "subject_line": "string",
+        "body": "string",
+        "cta_text": "string",
+        "tone": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "email_drafts": [
+      {
+        "draft_name": "sample string",
+        "subject_line": "sample string",
+        "body": "sample string",
+        "cta_text": "sample string",
+        "tone": "sample string"
+      }
+    ]
+  }
+}
